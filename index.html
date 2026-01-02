@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimativer Handy-Speicher-Diagnostiker 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Glassmorphism für Apple-ähnliches Design */
+        .glass {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-blue-100 to-white min-h-screen flex items-center justify-center p-4 font-sans antialiased">
+    <div id="quiz" class="max-w-lg w-full glass rounded-2xl p-8 space-y-6 text-center">
+        <!-- Startseite -->
+        <div id="step-start" class="space-y-4">
+            <h1 class="text-3xl font-bold text-blue-600">Speicher-Retter-2026-Das-interaktive-Diagnose-Tool</h1>
+            <p class="text-xl text-gray-700">Warum ist mein Speicher voll?</p>
+            <!-- Platzhalter für Bild: Start-Button-Illustration -->
+            <img id="start-img" src="https://upload.wikimedia.org/wikipedia/commons/f/f5/IPhone_17_Pro_Vector.svg" alt="Speicher-Check starten" class="mx-auto w-64">
+            <p class="text-gray-700">Beantworte ein paar Fragen und bekomme deine Aufräum-Liste.</p>
+            <button onclick="nextStep('step-start', 'step-device')" class="bg-blue-500 text-white text-lg px-8 py-4 rounded-full hover:bg-blue-600 transition w-full">Los geht's!</button>
+        </div>
+
+        <!-- Frage 1: Gerät -->
+        <div id="step-device" class="hidden space-y-4">
+            <h2 class="text-2xl font-semibold text-blue-600">Welches Gerät hast du?</h2>
+            <div class="space-y-3">
+                <button onclick="selectDevice('ios'); nextStep('step-device', 'step-streaming')" class="block w-full bg-white glass text-lg px-6 py-4 rounded-lg hover:bg-blue-50 transition">iOS 20 (iPhone)</button>
+                <button onclick="selectDevice('android'); nextStep('step-device', 'step-streaming')" class="block w-full bg-white glass text-lg px-6 py-4 rounded-lg hover:bg-blue-50 transition">Android 16</button>
+            </div>
+        </div>
+
+        <!-- Frage 2: Streaming -->
+        <div id="step-streaming" class="hidden space-y-4">
+            <h2 class="text-2xl font-semibold text-blue-600">Nutzt du Streaming-Dienste wie Netflix oder Spotify?</h2>
+            <div class="space-y-3">
+                <button onclick="selectStreaming(true); nextStep('step-streaming', 'step-social')" class="block w-full bg-white glass text-lg px-6 py-4 rounded-lg hover:bg-blue-50 transition">Ja</button>
+                <button onclick="selectStreaming(false); nextStep('step-streaming', 'step-social')" class="block w-full bg-white glass text-lg px-6 py-4 rounded-lg hover:bg-blue-50 transition">Nein</button>
+            </div>
+        </div>
+
+        <!-- Frage 3: Social Media -->
+        <div id="step-social" class="hidden space-y-4">
+            <h2 class="text-2xl font-semibold text-blue-600">Verbringst du viel Zeit auf TikTok oder Instagram?</h2>
+            <div class="space-y-3">
+                <button onclick="selectSocial(true); nextStep('step-social', 'step-photos')" class="block w-full bg-white glass text-lg px-6 py-4 rounded-lg hover:bg-blue-50 transition">Ja</button>
+                <button onclick="selectSocial(false); nextStep('step-social', 'step-photos')" class="block w-full bg-white glass text-lg px-6 py-4 rounded-lg hover:bg-blue-50 transition">Nein</button>
+            </div>
+        </div>
+
+        <!-- Frage 4: Lazy Indexing -->
+        <div id="step-photos" class="hidden space-y-4">
+            <h2 class="text-2xl font-semibold text-blue-600">Hast du schon Fotos gelöscht, aber die Speicheranzeige ändert sich nicht?</h2>
+            <div class="space-y-3">
+                <button onclick="selectLazy(true); nextStep('step-photos', 'step-results')" class="block w-full bg-white glass text-lg px-6 py-4 rounded-lg hover:bg-blue-50 transition">Ja</button>
+                <button onclick="selectLazy(false); nextStep('step-photos', 'step-results')" class="block w-full bg-white glass text-lg px-6 py-4 rounded-lg hover:bg-blue-50 transition">Nein</button>
+            </div>
+        </div>
+
+        <!-- Ergebnisse -->
+        <div id="step-results" class="hidden space-y-4">
+            <h2 class="text-2xl font-semibold text-blue-600">Deine persönliche Aufräum-Liste</h2>
+            <!-- Platzhalter für Bild: Aufräum-Icon -->
+            <img id="results-img" src="placeholder-results.png" alt="Speicher aufräumen" class="mx-auto w-48">
+            <div id="tips-list" class="text-left space-y-4 text-gray-800"></div>
+            <button onclick="restartQuiz()" class="bg-blue-500 text-white text-lg px-8 py-4 rounded-full hover:bg-blue-600 transition w-full">Neu starten</button>
+        </div>
+    </div>
+
+    <script>
+        let selectedDevice = '';
+        let usesStreaming = false;
+        let usesSocial = false;
+        let hasLazyIssue = false;
+
+        function nextStep(currentId, nextId) {
+            document.getElementById(currentId).classList.add('hidden');
+            document.getElementById(nextId).classList.remove('hidden');
+            if (nextId === 'step-results') {
+                generateResults();
+            }
+        }
+
+        function selectDevice(device) {
+            selectedDevice = device;
+        }
+
+        function selectStreaming(yes) {
+            usesStreaming = yes;
+        }
+
+        function selectSocial(yes) {
+            usesSocial = yes;
+        }
+
+        function selectLazy(yes) {
+            hasLazyIssue = yes;
+        }
+
+        function generateResults() {
+            const list = document.getElementById('tips-list');
+            list.innerHTML = '';
+            let tips = '';
+
+            // Immer: Papierkorb leeren
+            tips += '<div class="bg-white glass p-4 rounded-lg">';
+            tips += '<h3 class="font-bold text-blue-600">Papierkorb leeren</h3>';
+            if (selectedDevice === 'ios') {
+                tips += '<p>Öffne Fotos-App > Alben > Kürzlich gelöscht > Auswählen > Alle löschen.</p>';
+            } else if (selectedDevice === 'android') {
+                tips += '<p>Öffne Google Fotos > Bibliothek > Papierkorb > Auswählen > Alle löschen.</p>';
+            }
+            tips += '</div>';
+
+            // Streaming: Cache leeren
+            if (usesStreaming) {
+                tips += '<div class="bg-white glass p-4 rounded-lg">';
+                tips += '<h3 class="font-bold text-blue-600">Streaming-Cache leeren</h3>';
+                if (selectedDevice === 'ios') {
+                    tips += '<p>Für Netflix: App-Einstellungen > App-Downloads > Alles löschen. Für Spotify: Einstellungen > Speicher > Cache leeren.</p>';
+                } else if (selectedDevice === 'android') {
+                    tips += '<p>Gehe zu Einstellungen > Apps > Netflix/Spotify > Speicher > Cache leeren.</p>';
+                }
+                tips += '</div>';
+            }
+
+            // Social Media: Cache leeren
+            if (usesSocial) {
+                tips += '<div class="bg-white glass p-4 rounded-lg">';
+                tips += '<h3 class="font-bold text-blue-600">Social-Media-Cache leeren</h3>';
+                if (selectedDevice === 'ios') {
+                    tips += '<p>Für TikTok/Instagram: In der App > Einstellungen > Konto > Cache leeren oder App löschen/neu installieren.</p>';
+                } else if (selectedDevice === 'android') {
+                    tips += '<p>Gehe zu Einstellungen > Apps > TikTok/Instagram > Speicher > Cache leeren.</p>';
+                }
+                tips += '</div>';
+            }
+
+            // Lazy Indexing: Index-Reset
+            if (hasLazyIssue) {
+                tips += '<div class="bg-white glass p-4 rounded-lg">';
+                tips += '<h3 class="font-bold text-blue-600">Lazy Indexing beheben (Index-Reset)</h3>';
+                if (selectedDevice === 'ios') {
+                    tips += '<p>Einstellungen > Allgemein > iPhone-Speicher > Warte auf Empfehlungen > iCloud-Fotos deaktivieren und wieder aktivieren.</p>';
+                } else if (selectedDevice === 'android') {
+                    tips += '<p>Einstellungen > Apps > Google Fotos > Speicher > Cache leeren und App neu starten.</p>';
+                }
+                tips += '</div>';
+            }
+
+            // Immer: Hard-Reset (als Soft-Neustart, nicht Factory Reset)
+            tips += '<div class="bg-white glass p-4 rounded-lg">';
+            tips += '<h3 class="font-bold text-blue-600">Hard-Reset (Neustart)</h3>';
+            if (selectedDevice === 'ios') {
+                tips += '<p>Drücke Lautstärke hoch > Lautstärke runter > Seitentaste halten, bis Apple-Logo erscheint.</p>';
+            } else if (selectedDevice === 'android') {
+                tips += '<p>Power-Taste halten > Neustarten auswählen.</p>';
+            }
+            tips += '</div>';
+
+            if (!tips) {
+                tips = '<p>Keine Tipps nötig – dein Speicher scheint okay!</p>';
+            }
+
+            list.innerHTML = tips;
+        }
+
+        function restartQuiz() {
+            document.getElementById('step-results').classList.add('hidden');
+            document.getElementById('step-start').classList.remove('hidden');
+            selectedDevice = '';
+            usesStreaming = false;
+            usesSocial = false;
+            hasLazyIssue = false;
+        }
+    </script>
+</body>
+</html>
